@@ -28,11 +28,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # 東京都 緑のオープンデータ → PMTiles（時間がかかるのでキャッシュし、定義が変わったときか手動指定のときだけ作り直す）
       - name: Cache green tiles
         id: green-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: green/tokyo_green.pmtiles
           key: green-${{ hashFiles('tools/green_layers.tsv', 'tools/build_green.py') }}-${{ inputs.rebuild_green && github.run_id || 'v1' }}
@@ -50,15 +50,15 @@ jobs:
           cp index.html style.css vector.js dem.js reinfo-catalog.js datalayers.js estat-gis-catalog.js estatgis.js boundary.js importlayers.js georef.js print.js fieldtools.js extra-data.js extralayers.js survey.js memo-tools.js cluster.js guide.js i18n.js i18n-en.js asr-worker.js app.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png _site/
           mkdir -p _site/data
           cp green/tokyo_green.pmtiles _site/data/
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       # 「Re-run」すると同じ実行に同じ名前の成果物が増え、deploy-pages が
       # 「Multiple artifacts named "github-pages"」で失敗するので、試行ごとに名前を変える
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
           name: github-pages-${{ github.run_attempt }}
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         timeout-minutes: 10
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
